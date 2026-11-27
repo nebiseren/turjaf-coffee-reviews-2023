@@ -1,0 +1,6 @@
+audit_action,n_products,n_reviews,n_low_rating
+exclude,116,14880,1366
+exclude_pending_confirmation,9,853,131
+ground,19,811,121
+instant,17,357,65
+ready_drink,15,462,141
