@@ -14,6 +14,7 @@ Two independent human coders assessed 400 comments (80 per format). The validati
 - `scripts/coffee_pipeline_v2.py`: original Amazon-source streaming extraction and product-title classification, lexical regex rules and descriptive analyses.
 - `scripts/reproduce_kappa_ci_2000.py`: paired 2,000-draw bootstrap for the five independent-coder kappa confidence intervals.
 - `scripts/make_figures.py`: redraws the threshold, product-bootstrap difference and adjusted logistic-model figures from the CSV outputs.
+- `scripts/audit_title_candidates.py`: locally flags ambiguous product titles for independent manual review; the generated title/ASIN file must remain private and the flag is not an exclusion decision.
 - `scripts/extended_analysis.py`: thresholds of at least 1, 5 and 10 reviews per product, **2,000** product-bootstrap resamples, product-level review distribution and logistic GLM adjusted for year, verified purchase status and review length, with product-cluster robust standard errors.
 - `coding_derived/validation_400_packed.json` plus `scripts/reproduce_validation_400.py`: complete aligned 0/1 decisions by two human coders and the rule-based predictions, stored as a compact 15-bit-per-comment matrix. No original review texts, public record IDs or titles are included.
 - `results_aggregated/`: descriptive coffee-format tables, coder agreement, screening accuracy and uncertainty measures.
@@ -51,7 +52,7 @@ Before comparing statistical outputs, check the extracted cohort size, product c
 
 ## Remaining limitation
 
-The ready-to-drink subgroup was defined by a title classifier. A separate list of 183 potentially ambiguous product titles was flagged for manual review, and complete adjudication of that list has **not** been reported. Bootstrap intervals do not measure title-classification uncertainty. This limitation is preserved in the manuscript.
+For an independent scope check, run `python scripts/audit_title_candidates.py --metadata-audit results/metadata_classification_audit.csv --out private_title_review.csv` and keep the generated product-title file outside the public repository. The ready-to-drink subgroup was defined by a title classifier. A separate list of 183 potentially ambiguous product titles was flagged for manual review, and complete adjudication of that list has **not** been reported. Bootstrap intervals do not measure title-classification uncertainty. This limitation is preserved in the manuscript.
 
 ## Rights and citation
 
