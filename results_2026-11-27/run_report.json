@@ -1,0 +1,25 @@
+{
+  "run_utc": "2026-11-27T18:40:38.761528+00:00",
+  "base_expected_reviews": 800141,
+  "base_expected_products": 16898,
+  "data_mode": "source",
+  "metadata": "meta_Grocery_and_Gourmet_Food.jsonl.gz",
+  "reviews": "Grocery_and_Gourmet_Food.jsonl",
+  "observed_n_reviews": 800141,
+  "observed_n_products": 16898,
+  "by_format": {
+    "instant": 42821,
+    "whole_bean": 150993,
+    "capsules_pods": 434581,
+    "ground": 140901,
+    "ready_drink": 30845
+  },
+  "products_by_format": {
+    "capsules_pods": 5723,
+    "ground": 4083,
+    "instant": 1394,
+    "ready_drink": 690,
+    "whole_bean": 5008
+  },
+  "baseline_match": true
+}
