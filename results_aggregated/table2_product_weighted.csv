@@ -1,0 +1,6 @@
+coffee_form,n_reviews,low_rating_proportion,freshness_mention_proportion,packaging_mention_proportion,sensory_mention_proportion,compatibility_mention_proportion,price_mention_proportion
+capsules_pods,75.935873,0.203109,0.011854,0.001542,0.024008,0.004128,0.007181
+ground,34.509184,0.145727,0.015907,0.002145,0.021389,0.000132,0.009359
+instant,30.718077,0.165419,0.011037,0.002624,0.015197,0.000006,0.012999
+ready_drink,44.702899,0.215084,0.008705,0.002271,0.016718,0.000084,0.015067
+whole_bean,30.150359,0.152036,0.027600,0.001817,0.029002,0.000077,0.008144
