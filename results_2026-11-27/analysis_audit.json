@@ -1,0 +1,15 @@
+{
+  "source": "coffee_reviews_extracted.csv.gz",
+  "n_reviews": 800141,
+  "n_products": 16898,
+  "bootstrap_reps": 2000,
+  "seed": 20261123,
+  "methods": "Products are resampled with replacement; entire product review counts and outcomes are retained. No human-labeled prevalence claims.",
+  "model": {
+    "family": "binomial",
+    "cluster": "parent_asin",
+    "n_obs": 800141,
+    "model_converged": true,
+    "reference_note": "Format reference level determined by statistical software alphabetical coding; see coefficient names."
+  }
+}
