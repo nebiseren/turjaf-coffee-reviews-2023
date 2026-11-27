@@ -1,0 +1,16 @@
+{
+  "basis": "Title-only screening of 183 preflagged metadata products; remaining ready-to-drink product titles not independently reviewed",
+  "baseline_n_reviews": 800141,
+  "baseline_n_products": 16898,
+  "corrected_n_reviews": 784408,
+  "corrected_n_products": 16773,
+  "review_rows_excluded": 15733,
+  "original_ready_products": 690,
+  "audit_titles_in_list": 183,
+  "audit_titles_matched_to_cohort": 176,
+  "audit_titles_absent_from_cohort": 7,
+  "original_unflagged_ready_products_not_adjudicated": 514,
+  "ambiguous_pods_or_bundles_provisionally_excluded": 9,
+  "two_human_coders_400_review_validation_recomputed": false,
+  "title_review_by_assistant_is_not_human_double_coding": true
+}
