@@ -1,0 +1,14 @@
+{
+  "n_reviews": 784408,
+  "n_products": 16773,
+  "bootstrap_reps": 2000,
+  "seed": 20261123,
+  "methods": "Products resampled with replacement, retaining within-product review counts and outcomes",
+  "model": {
+    "family": "binomial",
+    "cluster": "parent_asin",
+    "n_obs": 784408,
+    "model_converged": true,
+    "reference_note": "Capsule/pod is the reference for format coefficients"
+  }
+}
