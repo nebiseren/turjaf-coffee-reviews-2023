@@ -1,5 +1,21 @@
 # Coffee product formats and online consumer reviews — reproducibility repository
 
+## Current title-audited revision — 28 November 2026
+
+**Use `results_2026-11-28_title_audit/` for the revised manuscript.** The earlier folder `results_2026-11-27/` is retained solely as a historical pre-audit snapshot.
+
+- Before title audit: 800,141 reviews; 16,898 products.
+- Of 183 flagged metadata titles, 176 belonged to the analysed cohort; seven did not.
+- Among those 176: 15 retained as ready-to-drink, 19 reassigned to ground, 17 to instant, 116 excluded as out-of-scope and nine provisionally excluded as ambiguous.
+- Revised analysis: **784,408 reviews and 16,773 products**, with 136,261 one- or two-star reviews.
+- Revised ready-to-drink group: **529 products and 13,944 reviews**; review-weighted low ratings 25.13%, product-weighted 22.18%; difference **−2.95 percentage points** (2,000-product bootstrap 95% interval −5.70 to −0.04).
+- At minimum review counts of 5 and 10, that difference is −0.71 and −0.54 percentage points, respectively. The pre-audit +4.69 point result **must not be cited as the revised result**.
+- 514 unflagged ready-to-drink products have **not** received independent product-level review. The screening was AI-assisted and title-only, **not independent human adjudication**. The 400-comment human validation of lexical markers predates this title revision and was not rerun.
+- Reproduction of exact reclassification requires the private per-product audit-decision mapping; it is not redistributed with customer reviews or product-title text. The public numeric summaries and code permit examination of outputs but not independent reconstruction of the exact audited cohort.
+
+Files in the revised folder include aggregate proportions, 2,000-product bootstrap intervals for all four outcomes, the low-rating review-threshold analysis, core model coefficients, review distributions, and cohort/scope audits. The original raw Amazon corpus is available from its source.
+
+
 **Research snapshot:** 27 November 2026  
 **Original dataset:** [Amazon Reviews'23 — McAuley Lab](https://amazon-reviews-2023.github.io/), category `Grocery_and_Gourmet_Food`.
 
