@@ -1,54 +1,52 @@
-# Coffee product formats and online reviews — reproducibility files
+# Coffee product formats and online consumer reviews — reproducibility repository
 
-**Research version:** 27 November 2026. **Data source:** [Amazon Reviews’23 / McAuley Lab](https://amazon-reviews-2023.github.io/), `Grocery_and_Gourmet_Food`.
+**Research snapshot:** 27 November 2026  
+**Original dataset:** [Amazon Reviews'23 — McAuley Lab](https://amazon-reviews-2023.github.io/), category `Grocery_and_Gourmet_Food`.
 
-## Scope
+## Study cohort and interpretive limits
 
-The source analysis includes **800,141 eligible reviews** linked to **16,898 products** across five coffee formats. The sample size and each format’s review/product counts were independently checked against the earlier analysis (`results_2026-11-27/run_report.json`). The files contain observational results and lexical-expression matches. Lexical matching is **not** equivalent to measuring actual complaint prevalence.
+The original data analysis includes **800,141 eligible review records** from **16,898 products** classified by title into whole bean, ground, instant, capsules/pods and ready-to-drink coffee. Five format-specific record counts were checked against the previously analysed cohort; see `results_2026-11-27/run_report.json`. The low-rating indicator means 1–2 stars. Lexical matches are occurrences of prespecified regular-expression patterns; they are **not** independently verified complaint prevalence.
 
-Two independent human coders (M and S) each coded the same 400 items, with 80 per format. The verification sample deliberately contained 50 rule-matching and 30 nonmatching reviews per format; the results are therefore not population-representative performance estimates. There was **no adjudication** of coder disagreements. One potentially out-of-scope coffee-machine item, flagged by both coders, is excluded only from automatic-screening diagnostics (n=399), **not** from the 400-item agreement summary.
+Two independent human coders assessed 400 comments (80 per format). The validation sample was enriched with 50 regex-matching and 30 nonmatching comments per format. The two coders' disagreements were **not adjudicated**. Their agreement uses 400 shared comments; comparisons with regex screening use 399 after removal of one out-of-scope item. The validation metrics therefore do **not** represent population-wide screening accuracy.
 
-## Structure
+## Files available in this repository
 
-- The complete source code and text-free derived results are in `research_files_2026-11-27.tar.xz` (extract it to obtain the directory structure below).
-- `scripts/coffee_pipeline_v2.py`: source extraction, five-format title classification, deduplication, and the original regular-expression dictionaries.
-- `run_analysis.py`, `scripts/extended_analysis.py`, `scripts/make_figures.py`, `Colab_Analiz_Tamamla.ipynb`: regenerate advanced analyses using local official-source copies.
-- `coding_derived/coder_A_labels.csv` and `coder_B_labels.csv`: human-coded 0/1 category labels, pseudonymous IDs, and no original review text. A corresponds to M and B to S in the manuscript.
-- `coding_derived/automatic_screening_400.csv`: **original, unchanged rule-based predictions for those same 400 pseudonymous IDs**, computed from original text before publication; no review text is included.
-- `scripts/reproduce_400_without_review_text.py`: regenerate coder agreement and 399-item diagnostics without downloading raw Amazon reviews.
-- `results_aggregated/`: original descriptive tables and the validation results.
-- `results_2026-11-27/`: advanced outputs from the real-data Colab run: minimum-review thresholds, product-cluster percentile bootstrap intervals (2,000 draws), year/verified purchase/text-length adjusted logistic model with product-cluster robust standard errors, figures, and the run audit.
-- `source_checksums.json` and `source_provenance/`: source lineage/checksums, not raw data.
+- `scripts/coffee_pipeline_v2.py`: original Amazon-source streaming extraction and product-title classification, lexical regex rules and descriptive analyses.
+- `scripts/extended_analysis.py`: thresholds of at least 1, 5 and 10 reviews per product, **2,000** product-bootstrap resamples, product-level review distribution and logistic GLM adjusted for year, verified purchase status and review length, with product-cluster robust standard errors.
+- `coding_derived/validation_400_packed.json` plus `scripts/reproduce_validation_400.py`: complete aligned 0/1 decisions by two human coders and the rule-based predictions, stored as a compact 15-bit-per-comment matrix. No original review texts, public record IDs or titles are included.
+- `results_aggregated/`: descriptive coffee-format tables, coder agreement, screening accuracy and uncertainty measures.
+- `results_2026-11-27/`: full-data threshold, bootstrap and regression output tables, along with run and model audit JSON files.
+- `DATA_RIGHTS_NOTICE.md`: rights and limitations of the shared research materials.
 
-## Download and extract the reproducibility package
+The charts in the manuscript can be redrawn from the numeric result tables. The original source files, their translations and reviewer-level text are not uploaded.
 
-Download `research_files_2026-11-27.tar.xz` from this repository and extract it (`tar -xJf research_files_2026-11-27.tar.xz`). The archive contains the script files, pseudonymous category decisions, 27 November 2026 numeric outputs, checksums and supplementary tables. The figures can be regenerated from the data and scripts. The original Amazon comments and personally identifying reviewer information are not redistributed.
+## Reproduce the 400-item validation without downloading Amazon data
 
-## Check human validation (works without raw data)
+Requires only Python's standard library.
 
 ```bash
-python scripts/reproduce_400_without_review_text.py
+python scripts/reproduce_validation_400.py
 ```
 
-The generated file `validation_400_reproduced.json` contains each coder’s Cohen’s kappa and, for the n=399 sample, all five rule-based 2×2 confusion matrices. The script checks the 400-item alignment and flagged-ID exclusion. Note that the coded labels are assessments by different people; they are **not** ground truth adjudicated by a third reviewer.
+The output contains the five Cohen's kappa values (on 400 comments), each coder's regex screening precision/recall/F1 and the underlying 2×2 counts (on 399 comments). The 400 comment positions are an artificial ordering and do not expose source identifiers.
 
-## Re-run full Amazon analysis
+## Reproduce the full-sample analysis
 
-Download both official `Grocery_and_Gourmet_Food.jsonl[.gz]` and `meta_Grocery_and_Gourmet_Food.jsonl[.gz]` from the McAuley Lab repository; retain those files locally. The `run_analysis.py` script may take substantial storage and computation time. Its scripts output the 1/5/10-review threshold analyses, 2,000-product-bootstrap outputs, and product-cluster robust logistic results. Check the cohort audit for 800,141 reviews and 16,898 products, including by-format values, before relying on outputs.
+Download the official `Grocery_and_Gourmet_Food.jsonl[.gz]` and `meta_Grocery_and_Gourmet_Food.jsonl[.gz]` datasets from McAuley Lab. Place them locally (do not commit them to GitHub).
 
 ```bash
 python -m pip install -r requirements.txt
-python run_analysis.py --data-dir /path/to/source/files --no-dialog
+python scripts/coffee_pipeline_v2.py extract --metadata meta_Grocery_and_Gourmet_Food.jsonl.gz --reviews Grocery_and_Gourmet_Food.jsonl.gz --out results
+python scripts/coffee_pipeline_v2.py analyse --out results
+python scripts/extended_analysis.py --input results/coffee_reviews_extracted.csv.gz --out results/extended --bootstrap 2000 --seed 20261123
 ```
 
-The extraction source script contains no adjudicated-validation step. Coders’ differences were not adjudicated. Use `scripts/reproduce_400_without_review_text.py` for the reported results.
+Before comparing statistical outputs, check the extracted cohort size, product counts and coffee-format distribution against `results_2026-11-27/run_report.json`. Source dataset revisions or different pre-processing can change results. The advanced GLM is an **observational association model**, not a causal effect estimate and not a mixed/random-effects model.
 
-## Rights, privacy and interpretation
+## Remaining limitation
 
-The original Amazon reviews, review text, translated text, reviewer information, and product titles are **not redistributed here**. Derived labels are shared as research verification materials without original review texts. No open-source licence has yet been assigned to the code; see `DATA_RIGHTS_NOTICE.md` within the archive. Pseudonymous hashes may still be linkable to the source corpus; they must not be described as irreversibly anonymous. Source ownership and licensing are controlled by the dataset publisher. The ready-to-drink coffee category has not undergone complete independent product-title adjudication (183 candidates were previously flagged for review), so subgroup conclusions remain conditional on the original title rules. Bootstrap uncertainty covers variation among sampled products, not title misclassification or annotation uncertainty.
+The ready-to-drink subgroup was defined by a title classifier. A separate list of 183 potentially ambiguous product titles was flagged for manual review, and complete adjudication of that list has **not** been reported. Bootstrap intervals do not measure title-classification uncertainty. This limitation is preserved in the manuscript.
 
-The logistic model is a GLM with **cluster-robust standard errors**; it is not a mixed-effects model and is not evidence of causality.
+## Rights and citation
 
-## Reference
-
-Amazon Reviews’23 dataset: https://amazon-reviews-2023.github.io/
+See `DATA_RIGHTS_NOTICE.md`. Public access does not imply a general reuse licence for source data or code. A DOI has not been assigned to this GitHub repository. For verification, reference the repository URL together with the specific commit or release used, and cite McAuley Lab's original Amazon Reviews'23 source separately.
