@@ -1,0 +1,10 @@
+# Original Amazon data and locally extracted review-level records are intentionally excluded
+Grocery_and_Gourmet_Food.jsonl
+Grocery_and_Gourmet_Food.jsonl.gz
+meta_Grocery_and_Gourmet_Food.jsonl
+meta_Grocery_and_Gourmet_Food.jsonl.gz
+coffee_reviews_extracted.csv
+coffee_reviews_extracted.csv.gz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
