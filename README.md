@@ -12,6 +12,8 @@ Two independent human coders assessed 400 comments (80 per format). The validati
 ## Files available in this repository
 
 - `scripts/coffee_pipeline_v2.py`: original Amazon-source streaming extraction and product-title classification, lexical regex rules and descriptive analyses.
+- `scripts/reproduce_kappa_ci_2000.py`: paired 2,000-draw bootstrap for the five independent-coder kappa confidence intervals.
+- `scripts/make_figures.py`: redraws the threshold, product-bootstrap difference and adjusted logistic-model figures from the CSV outputs.
 - `scripts/extended_analysis.py`: thresholds of at least 1, 5 and 10 reviews per product, **2,000** product-bootstrap resamples, product-level review distribution and logistic GLM adjusted for year, verified purchase status and review length, with product-cluster robust standard errors.
 - `coding_derived/validation_400_packed.json` plus `scripts/reproduce_validation_400.py`: complete aligned 0/1 decisions by two human coders and the rule-based predictions, stored as a compact 15-bit-per-comment matrix. No original review texts, public record IDs or titles are included.
 - `results_aggregated/`: descriptive coffee-format tables, coder agreement, screening accuracy and uncertainty measures.
@@ -30,6 +32,8 @@ python scripts/reproduce_validation_400.py
 
 The output contains the five Cohen's kappa values (on 400 comments), each coder's regex screening precision/recall/F1 and the underlying 2×2 counts (on 399 comments). The 400 comment positions are an artificial ordering and do not expose source identifiers.
 
+For the paired-review kappa uncertainty intervals, run `python scripts/reproduce_kappa_ci_2000.py`. This uses the same 400 ordered items and seed as the reported bootstrap.
+
 ## Reproduce the full-sample analysis
 
 Download the official `Grocery_and_Gourmet_Food.jsonl[.gz]` and `meta_Grocery_and_Gourmet_Food.jsonl[.gz]` datasets from McAuley Lab. Place them locally (do not commit them to GitHub).
@@ -40,6 +44,8 @@ python scripts/coffee_pipeline_v2.py extract --metadata meta_Grocery_and_Gourmet
 python scripts/coffee_pipeline_v2.py analyse --out results
 python scripts/extended_analysis.py --input results/coffee_reviews_extracted.csv.gz --out results/extended --bootstrap 2000 --seed 20261123
 ```
+
+To render the three supplemental result charts from the published CSVs, run `python scripts/make_figures.py --input results_2026-11-27`.
 
 Before comparing statistical outputs, check the extracted cohort size, product counts and coffee-format distribution against `results_2026-11-27/run_report.json`. Source dataset revisions or different pre-processing can change results. The advanced GLM is an **observational association model**, not a causal effect estimate and not a mixed/random-effects model.
 
