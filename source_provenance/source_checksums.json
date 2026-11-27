@@ -1,0 +1,14 @@
+[
+  {
+    "source_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Grocery_and_Gourmet_Food.jsonl",
+    "file": "meta_Grocery_and_Gourmet_Food.jsonl",
+    "bytes": 1382105675,
+    "sha256": "ed9b24ea707f7010b5cb321462a8e896ad1fcd59620fbc55f05084c3da59842e"
+  },
+  {
+    "source_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Grocery_and_Gourmet_Food.jsonl",
+    "file": "Grocery_and_Gourmet_Food.jsonl",
+    "bytes": 5973991903,
+    "sha256": "bd68ea63cd101de7a0f8ae53896a0ce6b4d1d61fdef63cc02fad303e5f1244c6"
+  }
+]
