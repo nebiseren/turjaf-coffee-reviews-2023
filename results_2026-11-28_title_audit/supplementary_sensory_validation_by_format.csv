@@ -1,0 +1,11 @@
+coffee_format_initial_classification,human_coder,n,human_positive,rule_positive,TP,FP,FN,TN,precision_sample,recall_sample
+capsules_pods,M,80,30,19,14,5,16,45,0.73684,0.46667
+ground,M,80,32,13,6,7,26,41,0.46154,0.1875
+instant,M,80,30,16,12,4,18,46,0.75,0.4
+ready_drink,M,80,38,22,15,7,23,35,0.68182,0.39474
+whole_bean,M,79,36,19,11,8,25,35,0.57895,0.30556
+capsules_pods,S,80,31,19,14,5,17,44,0.73684,0.45161
+ground,S,80,29,13,5,8,24,43,0.38462,0.17241
+instant,S,80,28,16,11,5,17,47,0.6875,0.39286
+ready_drink,S,80,35,22,14,8,21,37,0.63636,0.4
+whole_bean,S,79,33,19,11,8,22,38,0.57895,0.33333
