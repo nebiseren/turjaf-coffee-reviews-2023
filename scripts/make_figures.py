@@ -1,47 +1,88 @@
 #!/usr/bin/env python3
-"""Visualize only real values from actual CSV outputs; never synthesize results."""
+"""Redraw the five manuscript figures from archived title-audited numeric outputs."""
 import argparse
 from pathlib import Path
-import pandas as pd
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);args=p.parse_args()
-base=args.input
-sen=pd.read_csv(base/'minimum_reviews_sensitivity.csv')
-bs=pd.read_csv(base/'product_cluster_bootstrap_2000.csv')
-order=['whole_bean','ground','instant','capsules_pods','ready_drink']
-labels={'whole_bean':'Whole bean','ground':'Ground','instant':'Instant','capsules_pods':'Capsules/pods','ready_drink':'Ready to drink'}
-plot=sen[sen.outcome=='low_rating'].copy()
-fig,ax=plt.subplots(figsize=(9,4.5))
-for threshold,style in ((1,'-o'),(5,'--s'),(10,':^')):
-    g=plot[plot.min_reviews==threshold].set_index('format').reindex(order)
-    ax.plot([labels[o] for o in order],g['difference_pp'],style,label=f'At least {threshold} reviews')
-ax.axhline(0,color='grey',linewidth=.8)
-ax.set_ylabel('Product − review weighted share (pp)');ax.set_title('Low-rating sensitivity to minimum product review count')
-ax.legend();ax.tick_params(axis='x',rotation=25);fig.tight_layout();fig.savefig(base/'Figure_A_Minimum_Reviews.png',dpi=300);plt.close(fig)
+ROOT = Path(__file__).resolve().parents[1]
+FORMS = ["whole_bean", "ground", "instant", "capsules_pods", "ready_drink"]
+LABELS = ["Whole bean", "Ground", "Instant", "Capsules/pods", "Ready-to-drink"]
+OUTCOMES = ["freshness", "packaging", "sensory"]
+OUTLABELS = ["Freshness", "Packaging", "Sensory (taste/aroma)"]
 
-plot=bs[bs.outcome=='low_rating'].set_index('format').reindex(order).reset_index()
-fig,ax=plt.subplots(figsize=(8.5,4.5));x=range(len(plot))
-y=plot['difference_pp'].to_numpy()
-err_lo=y-plot['difference_CI_lo'].to_numpy();err_hi=plot['difference_CI_hi'].to_numpy()-y
-ax.errorbar(list(x),y,yerr=[err_lo,err_hi],fmt='o',capsize=3)
-ax.axhline(0,color='grey',linewidth=.8);ax.set_xticks(list(x),[labels[k] for k in plot['format']],rotation=25)
-ax.set_ylabel('Difference in percentage points (95% product bootstrap CI)')
-ax.set_title('Product vs review weighting for low ratings')
-fig.tight_layout();fig.savefig(base/'Figure_B_Cluster_Bootstrap_Difference.png',dpi=300);plt.close(fig)
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input", type=Path, default=ROOT / "results_2026-11-28_title_audit")
+    p.add_argument("--out", type=Path, default=ROOT / "figures_reproduced")
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    rates = pd.read_csv(a.input / "corrected_review_product_rates.csv")
+    counts = pd.read_csv(a.input / "corrected_sample_and_low_ratings.csv")
+    if (counts.n_reviews.sum(), counts.n_products.sum(), counts.n_low.sum()) != (784408, 16773, 136261):
+        raise ValueError("Expected the final title-audited cohort")
+    sen = pd.read_csv(a.input / "minimum_reviews_sensitivity_low_rating.csv")
+    boot = pd.read_csv(a.input / "product_cluster_bootstrap_2000.csv")
+    mod = pd.read_csv(a.input / "adjusted_model_main_terms.csv")
+    if not boot.reps.eq(2000).all():
+        raise ValueError("Expected 2,000 bootstrap replicates")
+    x = np.arange(len(FORMS))
+    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none"})
+    def finish(fig, ax, name, ylabel=None, categories=True):
+        if categories:
+            ax.set_xticks(x, LABELS, rotation=12, ha="right")
+        if ylabel:
+            ax.set_ylabel(ylabel)
+        fig.tight_layout()
+        for ext in ("svg", "png"):
+            fig.savefig(a.out / (name + "." + ext), dpi=300, bbox_inches="tight")
+        plt.close(fig)
+    def ordered(df, outcome):
+        return df.loc[df.outcome.eq(outcome)].set_index("format").loc[FORMS]
+    def grouped(ax, values, labels, width):
+        colors = ["white", "0.45", "0.75"]
+        hatches = ["///", "", "..."]
+        for j, (v, lab) in enumerate(zip(values, labels)):
+            ax.bar(x + (j - (len(values)-1)/2)*width, v, width, label=lab,
+                   color=colors[j], edgecolor="black", hatch=hatches[j], linewidth=.7)
+        ax.legend(frameon=False)
+    g = ordered(rates, "low_rating")
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    grouped(ax, [100*g.review_weighted, 100*g.product_weighted], ["Review-weighted", "Product-weighted"], .35)
+    finish(fig, ax, "figure_1_low_rating_weights", "1–2-star reviews (%)")
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    grouped(ax, [sen.loc[sen.min_reviews.eq(n)].set_index("format").loc[FORMS, "difference_pp"]
+                 for n in (1, 5, 10)], ["At least 1 review", "At least 5 reviews", "At least 10 reviews"], .25)
+    ax.axhline(0, color="black", linewidth=.8)
+    finish(fig, ax, "figure_2_minimum_review_thresholds", "Product minus review weighting (pp)")
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    f = ["ground", "instant", "ready_drink", "whole_bean"]
+    m = mod.set_index("term").loc(["C(coffee_form)[T." + k + "]" for k in f]]
+    y = np.arange(len(f))
+    orr = m.odds_ratio.to_numpy()
+    ax.errorbar(orr, y, xerr=[orr-m.OR_lo.to_numpy(), m.OR_hi.to_numpy()-orr],
+                fmt="o", color="black", capsize=3)
+    ax.axvline(1, color="0.4", linestyle="--")
+    ax.set_yticks(y, [LABELS[FORMS.index(k)] for k in f])
+    ax.invert_yaxis()
+    ax.set_xlabel("Adjusted odds ratio vs capsules/pods (95% CI)")
+    finish(fig, ax, "figure_3_adjusted_odds_ratios", categories=False)
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    grouped(ax, [100*ordered(rates, k).review_weighted for k in OUTCOMES], OUTLABELS, .25)
+    finish(fig, ax, "figure_4_review_weighted_matches", "Lexical matches (%)")
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for j, k in enumerate(OUTCOMES):
+        b = ordered(boot, k)
+        v = 100*b.product_weighted.to_numpy()
+        lo = 100*b.product_CI_lo.to_numpy()
+        hi = 100*b.product_CI_hi.to_numpy()
+        ax.errorbar(x+(j-1)*.20, v, yerr=[v-lo, hi-v], fmt=["o","s","^"][j],
+                    color=["black","0.4","0.65"][j], capsize=3, label=OUTLABELS[j])
+    ax.legend(frameon=False)
+    finish(fig, ax, "figure_5_product_weighted_matches", "Lexical matches (%) with 95% CI")
 
-if (base/'low_rating_association_cluster_se.csv').exists():
-    mod=pd.read_csv(base/'low_rating_association_cluster_se.csv')
-    g=mod[mod.term.str.contains('C(coffee_form)',regex=False,na=False)].copy()
-    if not g.empty:
-        fig,ax=plt.subplots(figsize=(8,4.5));x=range(len(g))
-        estimate=g.odds_ratio.to_numpy()
-        ax.errorbar(list(x),estimate,yerr=[estimate-g.OR_lo.to_numpy(),g.OR_hi.to_numpy()-estimate],fmt='o',capsize=3)
-        ax.axhline(1,color='grey',linewidth=.8)
-        ax.set_xticks(list(x),g.term.str.replace('C(coffee_form)[T.','',regex=False).str.replace(']','',regex=False),rotation=30)
-        ax.set_ylabel('Odds ratio (95% cluster-robust CI)')
-        ax.set_title('Adjusted associations with low star ratings')
-        fig.tight_layout();fig.savefig(base/'Figure_C_Year_Adjusted_Model.png',dpi=300);plt.close(fig)
-print('Created real-data figures in',base)
+if __name__ == "__main__":
+    main()

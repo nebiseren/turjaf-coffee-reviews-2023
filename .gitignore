@@ -5,6 +5,13 @@ meta_Grocery_and_Gourmet_Food.jsonl
 meta_Grocery_and_Gourmet_Food.jsonl.gz
 coffee_reviews_extracted.csv
 coffee_reviews_extracted.csv.gz
+private_work/
+private_title*.csv
+*OZEL*.csv
+metadata_classification_audit.csv
+coffee_index.sqlite
+coffee_index.sqlite-*
+figures_reproduced/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

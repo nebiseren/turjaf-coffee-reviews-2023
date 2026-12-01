@@ -1,11 +1,11 @@
 # Data rights and verification limits
 
-The original Amazon Reviews'23 review texts, translated reviews, product titles, and reviewer identities are not redistributed. Download the original data from https://amazon-reviews-2023.github.io/ subject to its terms.
+The original Amazon Reviews'23 review texts, translated reviews, product titles and reviewer identities are not redistributed. Obtain the source data from https://amazon-reviews-2023.github.io/ subject to its terms.
 
-The 400-review coded validation data are published as a compact bit-packed set of category labels with row-order alignment only, without review text, public review IDs, or product titles. Two independent coders evaluated the same 400 comments. Their disagreements were not adjudicated. The rule diagnostics exclude one out-of-scope comment (n=399). The validation sample was deliberately enriched with rule matches and cannot represent all 800,141 reviews.
+The 400-review validation data are shared as aligned bit-packed binary category decisions without original review text, source record IDs or product titles. Two independent coders evaluated the same 400 comments before the title audit. Disagreements were not adjudicated. Rule diagnostics exclude one out-of-scope comment (n=399). The enriched validation sample does not estimate population-wide screening accuracy.
 
-The full-sample analysis covers 800,141 comments and 16,898 products. The logistic regression is a binomial GLM with product-cluster robust standard errors; it is not a mixed-effects model. The 2,000-replicate product bootstrap does not measure category-classification error or annotation uncertainty.
+The initial cohort contains 800,141 reviews and 16,898 products. The final title-audited cohort contains 784,408 reviews and 16,773 products. The title-only screening was AI-assisted; it was not independent human adjudication. The 514 unflagged ready-to-drink products were not independently reviewed. The author-held per-product decision mapping and original title records are not shared publicly.
 
-The 183 flagged ready-to-drink product titles have not been completely manually adjudicated. Findings for that subgroup must be interpreted as conditional on title-based classification.
+The logistic regression is a binomial GLM with product-cluster robust standard errors, not a mixed-effects model. Product bootstrap intervals do not measure title-classification error or annotation uncertainty. S2 and S3 describe the initial pre-audit cohorts.
 
-No general code or derived-data reuse licence has been granted by this repository. Public access is provided for verification of the research results.
+No general code or derived-data reuse licence has been granted by this repository. Public access is provided for verification of research results.
